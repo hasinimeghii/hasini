@@ -1,0 +1,22 @@
+version: '3'
+services:
+  back:
+    build: ./back
+    image: app-back
+    ports:
+      - "5000:5000"
+    environment:
+      - CURRENT_ENVIRONMENT=dev
+    # Data persistence (commented out as requested by step 2.6)
+    # volumes:
+    #   - ./data:/app/logs
+
+  front:
+    build: ./front
+    image: app-front
+    ports:
+      - "8080:80"
+    environment:
+      - WS_BACK_URL=http://localhost:5000
+    depends_on:
+      - back
